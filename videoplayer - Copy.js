@@ -89,15 +89,29 @@
 		}
 	}
 	
+	var codeToKey =
+	{
+		" ": 30,
+		"ArrowLeft": 37,
+		"ArrowUp": 38,
+		"ArrowRight": 39,
+		"ArrowDown": 40,
+		"f": 70,
+		"k": 75,
+		
+	}
+	
 	function hideVideoControls()
 	{
-		videoControls.style["opacity"] = 0;
+		//videoControls.style["opacity"] = 0;
+		videoWrapper.className += " hide-controls";
 	}
 	
 	function showVideoControls()
 	{
 		clearTimeout(hideVideoControlsTimeout);
-		videoControls.style["opacity"] = 1;
+		//videoControls.style["opacity"] = 1;
+		videoWrapper.className = videoWrapper.className.replace(/ hide-controls/, "");
 	}
 	
 	function videoProgressBarAdjust()
@@ -108,7 +122,7 @@
 		progressCircle.style["left"] = tmp + "px";
 		progressCircleFollow.style["width"] = tmp + 5 + "px";
 		
-		if (progressIndex !== undefined)
+		if (video.buffered.length > 0)
 		{
 			progressBuffer.style["width"] = video.buffered.end(progressIndex) / video.duration * progressBar.clientWidth + "px";
 		}
@@ -214,7 +228,7 @@
 		}
 	}, false);
 	
-	video.addEventListener("keypress", function(event)
+	videoWrapper.addEventListener("keypress", function(event)
 	{
 		if (event.key && event.key.length == 1)
 		{
@@ -239,13 +253,13 @@
 			if ((document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) == videoWrapper)
 			{
 				fullscreen_control.id = "video-control-exit_fullscreen";
-				videoWrapper.className = "fullscreen";
+				videoWrapper.className += " fullscreen";
 				fullscreen = true;
 			}
 			else
 			{
 				fullscreen_control.id = "video-control-go_fullscreen";
-				videoWrapper.className = "";
+				videoWrapper.className = videoWrapper.className.replace(/ fullscreen/, "");
 				fullscreen = false;
 			}
 			
@@ -335,6 +349,6 @@
 	volumeControlsWrapper.addEventListener("mouseenter", volumeBarShow, false);
 	volumeControlsWrapper.addEventListener("mouseleave", volumeBarHide, false);
 	
-	video.focus();
+	videoWrapper.focus();
 	
 })();
