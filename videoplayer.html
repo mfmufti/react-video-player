@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>My HTML5 Video Player</title>
+		
+		<meta charset="UTF-8" />
+		<link rel="stylesheet" type="text/css" href="videoplayer.css" />
+	</head>
+	
+	<body>
+		<div id="video-wrapper">
+			<video id="video" tabindex="-1">
+				<source src="https://r4---sn-gvbxgn-t34e.googlevideo.com/videoplayback?itag=18&lmt=1392757050435418&ipbits=0&key=yt6&mime=video%2Fmp4&expire=1533007765&fvip=4&gir=yes&requiressl=yes&source=youtube&ratebypass=yes&pl=21&initcwndbps=1457500&dur=1177.646&ei=NYNfW93sMYSpD_r6isAE&sparams=clen%2Cdur%2Cei%2Cgir%2Cid%2Cinitcwndbps%2Cip%2Cipbits%2Citag%2Clmt%2Cmime%2Cmm%2Cmn%2Cms%2Cmv%2Cpl%2Cratebypass%2Crequiressl%2Csource%2Cexpire&ip=174.115.12.24&clen=79580491&id=o-AGqaXBZRFGbcpdmJAk-zHubLauOPKRzSt2gjV69iwCqi&c=WEB&mn=sn-gvbxgn-t34e%2Csn-tt1e7n7k&mm=31%2C29&signature=0DD7DFDC77F8CC3E5522831F99071F77C7BE9404.B08CD84CDCAC45B67A5B3D2B9D65273468E9A8AD&ms=au%2Crdu&mv=m&mt=1532986017" type="video/mp4">
+				<!--source src="mov_bbb.ogg" type="video/ogg"-->
+				Your browser does not support HTML5 video.
+			</video>
+			
+			<div id="video-controls">
+				<div id="video-progress-bar-wrapper">
+					<div id="video-progress-bar-group">
+						<div id="video-progress-bar-padding">
+							<div id="video-progress-bar">
+								<div id="video-progress-bar-circle-follow"></div>
+								<div id="video-progress-bar-buffer"></div>
+							</div>
+						</div>
+						
+						<div id="video-progress-bar-circle"></div>
+					</div>
+				</div>
+				
+				<div id="video-controls-left-wrapper">
+					<div id="video-control-play" class="video-control"></div>
+					<div id="video-volume-controls-wrapper">
+						<div id="video-control-volume-high" class="video-control"></div>
+						
+						<div id="video-volume-bar-wrapper">
+							<div id="video-volume-bar-group">
+								<div id="video-volume-bar-padding">
+									<div id="video-volume-bar">
+										<div id="video-volume-bar-circle-follow"></div>
+									</div>
+								</div>
+							
+								<div id="video-volume-bar-circle"></div>
+							</div>
+						</div>
+					</div>
+					
+					<div id="video-time"><span id="video-time-current">0:00</span> / <span id="video-time-total">0:00</span></div>
+				</div>
+				
+				<div id="video-controls-right-wrapper">
+					<div id="video-control-go_fullscreen" class="video-control"></div>
+					<a download="videoplayback" id="video-control-download" class="video-control"></a>
+				</div>
+			</div>
+		</div>
+		
+		<script src="videoplayer - Copy.js"></script>
+	</body>
+</html>
