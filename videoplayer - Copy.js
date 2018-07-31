@@ -50,7 +50,7 @@
 		return offset;
 	}
 	
-	var keyToFunction =
+	var codeToFunction =
 	{
 		32: function() // videoPlayPause()
 		{
@@ -64,6 +64,26 @@
 			}
 		},
 		
+		37: function()
+		{
+			video.currentTime = Math.max(0, video.currentTime - 5);
+		},
+		
+		38: function()
+		{
+			video.volume = Math.min(1, video.volume + 0.05);
+		},
+		
+		39: function()
+		{
+			video.currentTime = Math.min(video.duration, video.currentTime + 5);
+		},
+		
+		40: function()
+		{
+			video.volume = Math.max(0, video.volume - 0.05);
+		},
+		
 		70: function() // videoFullscreen()
 		{
 			if (fullscreen)
@@ -74,6 +94,16 @@
 			{
 				videoWrapper.requestFullscreen();
 			}
+		},
+		
+		74: function()
+		{
+			video.currentTime = Math.max(0, video.currentTime - 10);
+		},
+		
+		76: function()
+		{
+			video.currentTime = Math.min(video.duration, video.currentTime + 10);
 		},
 		
 		77: function()
@@ -89,28 +119,30 @@
 		}
 	}
 	
-	var codeToKey =
+	codeToFunction[75] = codeToFunction[32];
+	
+	var keyToCode =
 	{
-		" ": 30,
+		" ": 32,
 		"ArrowLeft": 37,
 		"ArrowUp": 38,
 		"ArrowRight": 39,
 		"ArrowDown": 40,
 		"f": 70,
+		"j": 74,
 		"k": 75,
-		
+		"l": 76,
+		"m": 77
 	}
 	
 	function hideVideoControls()
 	{
-		//videoControls.style["opacity"] = 0;
 		videoWrapper.className += " hide-controls";
 	}
 	
 	function showVideoControls()
 	{
 		clearTimeout(hideVideoControlsTimeout);
-		//videoControls.style["opacity"] = 1;
 		videoWrapper.className = videoWrapper.className.replace(/ hide-controls/, "");
 	}
 	
@@ -228,23 +260,23 @@
 		}
 	}, false);
 	
-	videoWrapper.addEventListener("keypress", function(event)
+	videoWrapper.addEventListener("keydown", function(event)
 	{
-		if (event.key && event.key.length == 1)
+		var func = event.key ? codeToFunction[keyToCode[event.key]] : codeToFunction[event.keyCode || event.which];
+		
+		if (func)
 		{
-			(keyToFunction[event.key.toUpperCase().charCodeAt()] || function() {})();
-		}
-		else
-		{
-			(keyToFunction[event.keyCode || event.which] || function() {})();
+			func();
+			event.preventDefault();
+			event.stopPropagation();
 		}
 	}, false);
 	
-	video.addEventListener("click", function() {keyToFunction[32](); this.focus()}, false);
-	video.addEventListener("dblclick", keyToFunction[70], false);
+	video.addEventListener("click", function() {codeToFunction[32](); this.focus()}, false);
+	video.addEventListener("dblclick", codeToFunction[70], false);
 	
-	play_pause.addEventListener("click", keyToFunction[32], false);
-	fullscreen_control.addEventListener("click", keyToFunction[70], false);
+	play_pause.addEventListener("click", codeToFunction[32], false);
+	fullscreen_control.addEventListener("click", codeToFunction[70], false);
 	
 	for (var event of ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "msfullscreenchange"])
 	{
@@ -273,8 +305,6 @@
 		seeking = true;
 		
 		video.pause();
-		
-		console.log(offsetLeft(progressBar));
 		
 		var tmp = event.clientX - offsetLeft(progressBar) + documentElement.scrollLeft;
 		tmp = 0 > tmp ? 0 : progressBar.clientWidth < tmp ? progressBar.clientWidth : tmp;
@@ -305,7 +335,7 @@
 		document.removeEventListener("mouseup", seekerMouseUp, false);
 	}
 	
-	volume.addEventListener("click", keyToFunction[77], false);
+	volume.addEventListener("click", codeToFunction[77], false);
 	
 	volumeGroup.addEventListener("mousedown", function(event)
 	{
