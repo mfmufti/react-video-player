@@ -108,14 +108,7 @@
 		
 		77: function()
 		{
-			if (video.muted)
-			{
-				video.muted = false;
-			}
-			else
-			{
-				video.muted = true;
-			}
+			video.muted = !video.muted;
 		}
 	}
 	
@@ -343,6 +336,7 @@
 		tmp = 0 > tmp ? 0 : 40 < tmp ? 40 : tmp;
 		
 		video.volume = Math.round(tmp / 2) * 0.05;
+		video.muted = false;
 		
 		document.addEventListener("mousemove", volumeMouseMove, false);
 		document.addEventListener("mouseup", volumeMouseUp, false);
@@ -356,6 +350,7 @@
 		tmp = 0 > tmp ? 0 : 40 < tmp ? 40 : tmp;
 		
 		video.volume = Math.round(tmp / 2) * 0.05;
+		video.muted = false;
 	}
 	
 	function volumeMouseUp(event)
