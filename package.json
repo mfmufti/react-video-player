@@ -1,0 +1,46 @@
+{
+	"name": "html5-video-player",
+	"version": "1.0.0",
+	"description": "Video player with React.",
+	"main": "main.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"start": "webpack-dev-server --display-messages --mode development",
+		"build": "webpack --mode production"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://mfmufti@bitbucket.org/mfmufti/html5-video-player.git"
+	},
+	"keywords": [
+		"video",
+		"player",
+		"react"
+	],
+	"author": "Musab Mufti",
+	"license": "ISC",
+	"homepage": "https://bitbucket.org/mfmufti/html5-video-player#readme",
+	"dependencies": {
+		"@babel/core": "^7.1.6",
+		"@babel/preset-env": "^7.1.6",
+		"@babel/preset-react": "^7.0.0",
+		"babel-loader": "^8.0.4",
+		"css-loader": "^1.0.1",
+		"html-webpack-plugin": "^3.2.0",
+		"mini-css-extract-plugin": "^0.4.4",
+		"node-sass": "^4.10.0",
+		"optimize-css-assets-webpack-plugin": "^5.0.1",
+		"sass-loader": "^7.1.0",
+		"webpack": "^4.25.1",
+		"webpack-cli": "^3.1.2",
+		"webpack-dev-server": "^3.1.10"
+	},
+	"devDependencies": {
+		"prop-types": "^15.6.2",
+		"react": "^16.6.3",
+		"react-dom": "^16.6.3",
+		"react-redux": "^5.1.1",
+		"redux": "^4.0.1",
+		"url-loader": "^1.1.2"
+	}
+}

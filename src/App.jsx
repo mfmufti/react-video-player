@@ -1,0 +1,27 @@
+import React from "react";
+import ReactDOM from "react-dom";
+import { Provider } from "react-redux";
+import store from "./redux/store";
+import { VideoPlayer } from "./components/VideoPlayer";
+import video1 from "./videos/mov_bbb.mp4";
+import video2 from "./videos/mov_bbb.ogg";
+
+class App extends React.Component
+{
+	constructor()
+	{
+		super();
+		this.sources = [video1, video2];
+	}
+
+	render()
+	{
+		return (
+			<Provider store={store}>
+				<VideoPlayer sources={this.sources} />
+			</Provider>
+		);
+	}
+}
+
+ReactDOM.render(<App />, document.getElementById("main"));
