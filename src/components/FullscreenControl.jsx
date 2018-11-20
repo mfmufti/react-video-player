@@ -1,13 +1,22 @@
-import React from 'react';
+import React from "react";
+import { connect } from "react-redux";
+import { toggleFullscreen } from "../utilities/fullscreen";
 
-class FullscreenControl extends React.Component
+var FullscreenControl = ({fullscreen, toggleFullscreen}) =>
 {
-	render()
-	{
-		return (
-			<div className="video-control video-control-go_fullscreen"></div>
-		);
-	}
+	return (
+		<div className="video-control video-control-go_fullscreen" onclick={() => toggleFullscreen(fullscreen)}></div>
+	);
 }
+
+FullscreenControl = connect(
+	FullscreenControl,
+	state => ({
+		fullscreen: state.fullscreen
+	}),
+	dispatch => ({
+		toggleFullscreen: fullscreen => {dispatch(toggleFullscreen(fullscreen))}
+	})
+);
 
 export default FullscreenControl;

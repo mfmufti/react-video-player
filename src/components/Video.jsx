@@ -1,6 +1,6 @@
 import React from "react";
 import { connect } from "react-redux";
-import { pause, play, time_update, duration_change } from "../redux/actions";
+import { pause, play, timeUpdate, durationChange } from "../redux/actions";
 
 class Video extends React.Component
 {
@@ -41,8 +41,8 @@ class Video extends React.Component
 				ref={this.setVideoRef}
 				onPlay={play}
 				onPause={pause}
-				onTimeUpdate={e => {time_update(e.currentTarget.currentTime)}}
-				onDurationChange={e => {duration_change(e.currentTarget.duration)}}
+				onTimeUpdate={e => {timeUpdate(e.currentTarget.currentTime)}}
+				onDurationChange={e => {durationChange(e.currentTarget.duration)}}
 			>
 				{ sources.map(source => <source src={source.src} type={source.type} />) }
 			</video>
@@ -58,8 +58,8 @@ Video = connect(Video,
 	(dispatch) => ({
 		play: () => {dispatch(play())},
 		pause: () => {dispatch(pause())},
-		time_update: (new_time) => {dispatch(time_update(new_time))},
-		duration_change: (new_duration) => {dispatch(duration_change(new_duration))}
+		timeUpdate: (new_time) => {dispatch(timeUpdate(new_time))},
+		durationChange: (new_duration) => {dispatch(durationChange(new_duration))}
 	})
 );
 

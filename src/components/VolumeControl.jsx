@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 class VolumeControl extends React.Component
 {
@@ -23,3 +23,5 @@ class VolumeControl extends React.Component
 		);
 	}
 }
+
+export default VolumeControl;

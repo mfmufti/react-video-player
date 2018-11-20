@@ -1,19 +1,64 @@
 import React from "react";
 import Video from "./Video";
 import { connect } from "react-redux";
-import { set_sources } from "./redux/actions";
+import { setSources, fullscreenEnter, fullscreenExit } from "./redux/actions";
+import {
+	addFullscreenEnterListener,
+	addFullscreenExitListener,
+	removeFullscreenEnterListener,
+	removeFullscreenExitListener,
+	requestFullScreen,
+	exitFullScreen
+} from "../utilities/fullscreen";
 
 class VideoPlayer extends React.Component
 {
 	constructor(props)
 	{
 		super(props);
-		props.set_sources(props.sources);
+		
+		props.setSources(props.sources);
+		
+		this.attemptedFullscreen = false;
 	}
 
 	componentDidMount()
 	{
-		this.videoWrapper.focus();
+		 var {videoWrapper} = this;
+		 var {fullscreenEnter, fullscreenExit} = this.props;
+
+		videoWrapper.focus();
+
+		addFullscreenEnterListener(videoWrapper, fullscreenEnter);
+		addFullscreenExitListener(videoWrapper, fullscreenExit);
+	}
+
+	componentDidUpdate()
+	{
+		var {attemptedFullscreen, videoWrapper} = this;
+
+		if (fullscreen)
+		{
+			if (!attemptedFullscreen)
+			{
+				requestFullScreen(videoWrapper);
+				attemptedFullscreen = true;
+			}
+		}
+		else
+		{
+			if (attemptedFullscreen)
+			{
+				exitFullScreen(videoWrapper);
+				attemptedFullscreen = false;
+			}
+		}
+	}
+
+	componentWillUnmount()
+	{
+		removeFullscreenEnterListener(videoWrapper, fullscreenEnter);
+		removeFullscreenExitListener(videoWrapper, fullscreenExit);
 	}
 
 	setVideoWrapperRef(element)
@@ -34,9 +79,13 @@ class VideoPlayer extends React.Component
 
 VideoPlayer = connect(
 	VideoPlayer,
-	null,
-	(dispatch) => ({
-		set_sources: (sources) => {dispatch(set_sources(sources))}
+	state => ({
+		fullscreen: state.fullscreen
+	}),
+	dispatch => ({
+		set_sources: sources => {dispatch(setSources(sources))},
+		fullscreenEnter: () => {dispatch(fullscreenEnter())},
+		fullscreenExit: () => {dispatch(fullscreenExit())}
 	})
 );
 

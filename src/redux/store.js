@@ -1,5 +1,5 @@
-import { createStore } from 'redux';
-//import a from './action-types';
+import { createStore } from "redux";
+//import a from "./action-types";
 
 const reducer = (state, action) =>
 {

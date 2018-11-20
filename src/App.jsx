@@ -11,7 +11,11 @@ class App extends React.Component
 	constructor()
 	{
 		super();
-		this.sources = [video1, video2];
+		
+		this.sources = [
+			{src: video1, type: "video/mp4"},
+			{src: video2, type: "video/ogg"}
+		];
 	}
 
 	render()

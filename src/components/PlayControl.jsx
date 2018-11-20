@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 class PlayControl extends React.Component
 {
