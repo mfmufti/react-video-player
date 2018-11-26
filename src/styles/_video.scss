@@ -1,0 +1,30 @@
+.video-wrapper
+{
+	width: 400px;  // ???  Will check this out...
+	font-size: 0px;
+	position: relative;
+	outline: none;
+
+	&.hide-controls
+	{
+		cursor: none;
+
+		> .video-controls
+		{
+			opacity: 0;
+		}
+	}
+
+	&.fullscreen
+	{
+		width: 100% !important;
+		height: 100%;
+	}
+}
+
+.video
+{
+	height: 100%;
+	width: 100%;
+	background-color: #000000;
+}

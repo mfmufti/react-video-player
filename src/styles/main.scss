@@ -1,0 +1,19 @@
+@import "material-icons.css";
+@import "video";
+@import "video-controls";
+@import "video-volume-controls";
+@import "video-progress-bar";
+@import "video-time";
+
+$icon-size: 25px;
+
+// Just a test
+body
+{
+	width: 200%;
+}
+
+// .material-icons
+// {
+// 	font-size: $icon-size;
+// }

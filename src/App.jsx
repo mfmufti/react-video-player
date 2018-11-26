@@ -2,9 +2,10 @@ import React from "react";
 import ReactDOM from "react-dom";
 import { Provider } from "react-redux";
 import store from "./redux/store";
-import { VideoPlayer } from "./components/VideoPlayer";
+import VideoPlayer from "./components/VideoPlayer";
 import video1 from "./videos/mov_bbb.mp4";
 import video2 from "./videos/mov_bbb.ogg";
+import "./styles/main.scss";
 
 class App extends React.Component
 {

@@ -1,13 +1,21 @@
 import React from "react";
+import { connect } from "react-redux";
+import { togglePlay } from "../redux/actions";
 
-class PlayControl extends React.Component
+function PlayControl({togglePlay})
 {
-	render()
-	{
-		return (
-			<div className="video-control video-control-play"></div>
-		);
-	}
+	return (
+		<div className="video-control material-icons" onClick={() => {togglePlay()}}>
+			play_arrow
+		</div>
+	);
 }
+
+PlayControl = connect(
+	null,
+	dispatch => ({
+		togglePlay: playing => {dispatch(togglePlay())} 
+	})
+)(PlayControl);
 
 export default PlayControl;

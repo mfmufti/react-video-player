@@ -1,15 +1,22 @@
 import React from "react";
+import { connect } from "react-redux";
 
-class TimeDisplay extends React.Component
+function TimeDisplay({time, duration})
 {
-	render()
-	{
+	return (
 		<div className="video-time">
-			<span className="video-time-current">0:00</span>
+			<span className="video-time-current">{time}</span>
 			{" / "}
-			<span className="video-time-total">0:00</span>
+			<span className="video-time-total">{duration}</span>
 		</div>
-	}
+	);
 }
+
+TimeDisplay = connect(
+	state => ({
+		time: state.time.formattedTime(),
+		duration: state.duration.formattedTime()
+	})
+)(TimeDisplay);
 
 export default TimeDisplay;

@@ -5,7 +5,7 @@ const MiniCSSExtractPlugin = require("mini-css-extract-plugin");
 const OptimizeCSSAssetsPlugin = require("optimize-css-assets-webpack-plugin");
 
 module.exports = {
-	entry: "src/App.jsx",
+	entry: "./src/App.jsx",
 	
 	output:
 	{
@@ -20,10 +20,13 @@ module.exports = {
 			{
 				test: /\.jsx$/,
 				loader: "babel-loader",
-				presets: ["@babel/preset-env", "@babel/preset-react"]
+				options:
+				{
+					presets: ["@babel/preset-env", "@babel/preset-react"]
+				}
 			},
 			{
-				test: /\.(sa|sc)ss$/,
+				test: /\.s[ca]ss$/,
 				use:
 				[
 					MiniCSSExtractPlugin.loader,
@@ -37,14 +40,14 @@ module.exports = {
 				options:
 				{
 					limit: 8192,
-					name: "[path][name].[ext]"//,
-					//context: "src"
+					name: "[path][name].[ext]",
+					context: "src"
 				}
 			}
 		]
 	},
 
-	optimation:
+	optimization:
 	{
 		minimizer:
 		[
@@ -73,6 +76,7 @@ module.exports = {
 
 	devServer:
 	{
-		port: 7860
+		port: 80,
+		host: "videoplayer.com"
 	}
 }

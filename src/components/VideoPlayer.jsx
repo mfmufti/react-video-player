@@ -1,7 +1,8 @@
 import React from "react";
 import Video from "./Video";
+import Controls from "./Controls";
 import { connect } from "react-redux";
-import { setSources, fullscreenEnter, fullscreenExit } from "./redux/actions";
+import { setSources, fullscreenEnter, fullscreenExit } from "../redux/actions";
 import {
 	addFullscreenEnterListener,
 	addFullscreenExitListener,
@@ -9,7 +10,7 @@ import {
 	removeFullscreenExitListener,
 	requestFullScreen,
 	exitFullScreen
-} from "../utilities/fullscreen";
+} from "../utils/fullscreen";
 
 class VideoPlayer extends React.Component
 {
@@ -20,6 +21,11 @@ class VideoPlayer extends React.Component
 		props.setSources(props.sources);
 		
 		this.attemptedFullscreen = false;
+
+		this.setVideoWrapperRef = element =>
+		{
+			this.videoWrapper = element;
+		}
 	}
 
 	componentDidMount()
@@ -35,22 +41,23 @@ class VideoPlayer extends React.Component
 
 	componentDidUpdate()
 	{
-		var {attemptedFullscreen, videoWrapper} = this;
+		var {videoWrapper} = this;
 
-		if (fullscreen)
+		if (this.props.fullscreen)
 		{
-			if (!attemptedFullscreen)
+			if (!this.attemptedFullscreen)
 			{
 				requestFullScreen(videoWrapper);
-				attemptedFullscreen = true;
+				console.log("REQUESTING!!!");
+				this.attemptedFullscreen = true;
 			}
 		}
 		else
 		{
-			if (attemptedFullscreen)
+			if (this.attemptedFullscreen)
 			{
 				exitFullScreen(videoWrapper);
-				attemptedFullscreen = false;
+				this.attemptedFullscreen = false;
 			}
 		}
 	}
@@ -59,11 +66,6 @@ class VideoPlayer extends React.Component
 	{
 		removeFullscreenEnterListener(videoWrapper, fullscreenEnter);
 		removeFullscreenExitListener(videoWrapper, fullscreenExit);
-	}
-
-	setVideoWrapperRef(element)
-	{
-		this.videoWrapper = element;
 	}
 
 	render()
@@ -78,15 +80,14 @@ class VideoPlayer extends React.Component
 }
 
 VideoPlayer = connect(
-	VideoPlayer,
 	state => ({
 		fullscreen: state.fullscreen
 	}),
 	dispatch => ({
-		set_sources: sources => {dispatch(setSources(sources))},
+		setSources: sources => {dispatch(setSources(sources))},
 		fullscreenEnter: () => {dispatch(fullscreenEnter())},
 		fullscreenExit: () => {dispatch(fullscreenExit())}
 	})
-);
+)(VideoPlayer);
 
 export default VideoPlayer;
