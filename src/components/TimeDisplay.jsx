@@ -14,7 +14,7 @@ function TimeDisplay({time, duration})
 
 TimeDisplay = connect(
 	state => ({
-		time: state.time.formattedTime(),
+		time: state.time.real.formattedTime(),
 		duration: state.duration.formattedTime()
 	})
 )(TimeDisplay);

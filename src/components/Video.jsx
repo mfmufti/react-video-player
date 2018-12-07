@@ -1,6 +1,6 @@
 import React from "react";
 import { connect } from "react-redux";
-import { pause, play, timeUpdate, durationChange, setBufferedIndex, setBuffered } from "../redux/actions";
+import { pause, play, timeUpdate, durationChange, volumeChange, /*setBufferedIndex,*/ setBuffered } from "../redux/actions";
 import { getBufferedIndex } from "../utils/videoUtils";
 
 class Video extends React.Component
@@ -18,7 +18,7 @@ class Video extends React.Component
 		{
 			var {time, setBuffered} = this.props;
 
-			setBuffered(getBufferedIndex(event.currentTarget.buffered, time.time()));
+			setBuffered(getBufferedIndex(event.currentTarget.buffered, time.real.time()));
 		}
 
 		this.handleTimeUpdate = event =>
@@ -32,26 +32,28 @@ class Video extends React.Component
 				setBuffered(event.currentTarget.buffered.end(bufferedIndex));
 			}
 		}
+
+		this.setProposedTime = false;
 	}
 
-	componentDidUpdate({sources: prev_sources, playing: prev_playing})
+	componentDidUpdate({sources: prev_sources, playing: prev_playing, time: {real: {time: oldTime}}})
 	{
-		var {playing, sources, time: {time}} = this.props;
+		var {playing, sources, time} = this.props;
 		var {video} = this;
 
-		console.log(prev_playing, playing);
+		//console.log(prev_playing, playing);
 
 		if (playing !== prev_playing)
 		{
 			if (playing)
 			{
 				video.play();
-				console.log("Video has begun playing.");
+				//console.log("Video has begun playing.");
 			}
 			else
 			{
 				video.pause();
-				console.log("Video has stopped playing.");
+				//console.log("Video has stopped playing.");
 			}
 		}
 
@@ -60,15 +62,23 @@ class Video extends React.Component
 			video.load();
 		}
 
-		if (video.currentTime != time())
+		if (time.real.time() !== oldTime())
 		{
-			video.currentTime = time();
+			this.setProposedTime = false;
+		}
+
+		if (!(this.setProposedTime || isNaN(time.proposed)))
+		{
+			video.currentTime = time.proposed;
+			this.setProposedTime = true;
 		}
 	}
 
 	render()
 	{
 		var {play, pause, durationChange, sources, timeUpdate} = this.props;
+
+		//console.log(sources);
 
 		return (
 			<video
@@ -78,6 +88,7 @@ class Video extends React.Component
 				onPause={pause}
 				onTimeUpdate={e => {timeUpdate(e.currentTarget.currentTime)}}
 				onDurationChange={e => {durationChange(e.currentTarget.duration)}}
+				onVolumeChange={e => {alert("VOLUME CHANGE");volumeChange(e.currentTarget.volume)}}
 				onProgress={this.handleProgress}
 			>
 				{ sources.map((source, i) => <source key={source.src + i} src={source.src} type={source.type} />) }
@@ -96,7 +107,7 @@ Video = connect(
 		pause: () => {dispatch(pause())},
 		timeUpdate: (newTime) => {dispatch(timeUpdate(newTime))},
 		durationChange: (newDuration) => {dispatch(durationChange(newDuration))},
-		setBufferedIndex: (bufferedIndex) => {dispatch(setBufferedIndex(bufferedIndex))},
+	//	setBufferedIndex: (bufferedIndex) => {dispatch(setBufferedIndex(bufferedIndex))},
 		setBuffered: (bufferedAmount) => {dispatch(setBuffered(bufferedAmount))}
 	})
 )(Video);

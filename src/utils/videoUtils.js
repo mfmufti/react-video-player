@@ -1,6 +1,6 @@
 export function getCircleOffset(current, total, sliderWidth)
 {
-	console.log(current, total, sliderWidth);
+	//console.log(current, total, sliderWidth);
 	return current / total * sliderWidth;
 }
 
@@ -19,4 +19,9 @@ export function getBufferedIndex(buffered, time)
 
 	//return i < buffered.length ? i : -1;
 	return bufferedLength < 0 ? 0 : buffered.end(i);
+}
+
+export function roundToNearest(i, n)
+{
+	return Math.round(i / n) * n;
 }

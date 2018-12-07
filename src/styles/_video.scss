@@ -1,9 +1,14 @@
+$video-size: 750px;
+
 .video-wrapper
 {
-	width: 400px;  // ???  Will check this out...
+	width: $video-size;
 	font-size: 0px;
 	position: relative;
 	outline: none;
+	border-radius: $video-size / 75;
+	box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.5);
+	overflow: hidden;
 
 	&.hide-controls
 	{

@@ -2,19 +2,21 @@ import React from "react";
 import { connect } from "react-redux";
 import { togglePlay } from "../redux/actions";
 
-function PlayControl({togglePlay})
+function PlayControl({togglePlay, playing})
 {
 	return (
 		<div className="video-control material-icons" onClick={() => {togglePlay()}}>
-			play_arrow
+			{ playing ? "pause" : "play_arrow" }
 		</div>
 	);
 }
 
 PlayControl = connect(
-	null,
+	state => ({
+		playing: state.playing
+	}),
 	dispatch => ({
-		togglePlay: playing => {dispatch(togglePlay())} 
+		togglePlay: () => {dispatch(togglePlay())} 
 	})
 )(PlayControl);
 

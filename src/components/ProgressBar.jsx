@@ -44,7 +44,9 @@ class ProgressBar extends React.Component
 		var circleOffset = getCircleOffset(time, duration, this.state.progressBarWidth);
 		var bufferedWidth = getCircleOffset(bufferedAmount, duration, this.state.progressBarWidth);
 
-		console.log(circleOffset, bufferedWidth);
+		//console.log("CIRCLE OFFSET", circleOffset);
+
+		//console.log(circleOffset, bufferedWidth);
 
 		return (
 			<div className="video-progress-bar-wrapper">
@@ -75,9 +77,10 @@ class ProgressBar extends React.Component
 
 ProgressBar = connect(
 	state => ({
-		time: state.time.time(),
+		time: state.time.real.time(),
 		duration: state.duration.time(),
-		bufferedAmount: state.bufferedAmount
+		bufferedAmount: state.bufferedAmount,
+		fullscreen: state.fullscreen.engaged
 	})
 )(ProgressBar);
 

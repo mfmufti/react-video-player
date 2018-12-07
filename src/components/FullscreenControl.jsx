@@ -1,23 +1,25 @@
 import React from "react";
 import { connect } from "react-redux";
-import { toggleFullscreen } from "../redux/actions";
+import { attemptFullscreenToggle } from "../redux/actions";
 
-var FullscreenControl = ({toggleFullscreen}) =>
+var FullscreenControl = ({attemptFullscreenToggle, fullscreen}) =>
 {
 	return (
 		<div
 			className="video-control material-icons"
-			onClick={() => toggleFullscreen()}
+			onClick={() => attemptFullscreenToggle()}
 		>
-			fullscreen
+			{ fullscreen ? "fullscreen_exit" : "fullscreen" }
 		</div>
 	);
 }
 
 FullscreenControl = connect(
-	null,
+	state => ({
+		fullscreen: state.fullscreen.engaged
+	}),
 	dispatch => ({
-		toggleFullscreen: () => {dispatch(toggleFullscreen())}
+		attemptFullscreenToggle: () => {dispatch(attemptFullscreenToggle())}
 	})
 )(FullscreenControl);
 

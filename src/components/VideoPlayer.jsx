@@ -2,7 +2,7 @@ import React from "react";
 import Video from "./Video";
 import Controls from "./Controls";
 import { connect } from "react-redux";
-import { setSources, fullscreenEnter, fullscreenExit } from "../redux/actions";
+import { setSources, fullscreenEnter, fullscreenExit, attemptFullscreenEnter, attemptFullscreenExit } from "../redux/actions";
 import {
 	addFullscreenEnterListener,
 	addFullscreenExitListener,
@@ -18,9 +18,12 @@ class VideoPlayer extends React.Component
 	{
 		super(props);
 		
+		console.log(props.sources);
+
 		props.setSources(props.sources);
 		
-		this.attemptedFullscreen = false;
+		this.attemptedFullscreenEnter = false;
+		this.attemptedFullscreenExit = false;
 
 		this.setVideoWrapperRef = element =>
 		{
@@ -35,44 +38,54 @@ class VideoPlayer extends React.Component
 
 		videoWrapper.focus();
 
-		addFullscreenEnterListener(videoWrapper, fullscreenEnter);
-		addFullscreenExitListener(videoWrapper, fullscreenExit);
+		addFullscreenEnterListener(videoWrapper, () => {fullscreenEnter()});
+		addFullscreenExitListener(videoWrapper, () => {fullscreenExit()});
 	}
 
-	componentDidUpdate()
+	componentDidUpdate({fullscreen: {engaged: oldEngaged}})
 	{
 		var {videoWrapper} = this;
+		var {attemptingEnter, attemptingExit, engaged} = this.props.fullscreen;
 
-		if (this.props.fullscreen)
+		if (attemptingEnter)
 		{
-			if (!this.attemptedFullscreen)
+			//alert("eyah?");
+			if (!this.attemptedFullscreenEnter)
 			{
+				//alert("requiestinghdjdfhn@!!");
 				requestFullScreen(videoWrapper);
-				console.log("REQUESTING!!!");
-				this.attemptedFullscreen = true;
+				this.attemptedFullscreenEnter = true;
+				this.attemptedFullscreenExit = false;
 			}
 		}
-		else
+		else if (attemptingExit)
 		{
-			if (this.attemptedFullscreen)
+			if (!this.attemptedFullscreenExit)
 			{
 				exitFullScreen(videoWrapper);
-				this.attemptedFullscreen = false;
+				this.attemptedFullscreenEnter = false;
+				this.attemptedFullscreenExit = true;
 			}
+		}
+		
+		if (engaged !== oldEngaged)
+		{
+			this.attemptedFullscreenEnter = false;
+			this.attemptedFullscreenExit = false;
 		}
 	}
 
 	componentWillUnmount()
 	{
-		removeFullscreenEnterListener(videoWrapper, fullscreenEnter);
-		removeFullscreenExitListener(videoWrapper, fullscreenExit);
+		removeFullscreenEnterListener(this.videoWrapper, fullscreenEnter);
+		removeFullscreenExitListener(this.videoWrapper, fullscreenExit);
 	}
 
 	render()
 	{	
 		return (
 			<div className="video-wrapper" ref={this.setVideoWrapperRef} tabIndex="-1">
-				<Video />
+				<Video ref={(ref) => {console.log(ref)}} />
 				<Controls />
 			</div>
 		);
@@ -86,7 +99,9 @@ VideoPlayer = connect(
 	dispatch => ({
 		setSources: sources => {dispatch(setSources(sources))},
 		fullscreenEnter: () => {dispatch(fullscreenEnter())},
-		fullscreenExit: () => {dispatch(fullscreenExit())}
+		fullscreenExit: () => {dispatch(fullscreenExit())},
+		attemptFullscreenEnter: () => {dispatch(attemptFullscreenEnter())},
+		attemptFullscreenExit: () => {dispatch(attemptFullscreenExit())}
 	})
 )(VideoPlayer);
 

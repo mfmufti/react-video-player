@@ -15,7 +15,6 @@ function triggerCallbacks(iterable, fullscreenElement)
 		if (iterable[i].element === fullscreenElement)
 		{
 			iterable[i].callback();
-			i--;
 		}
 	}
 }
@@ -76,9 +75,9 @@ Element.prototype.requestFullscreen = (
 document.exitFullscreen = (
 	document.exitFullscreen ||
 	document.mozCancelFullScreen ||
-	document.webkitExitFullScreen ||
-	document.msExitFullScreen
-)
+	document.webkitExitFullscreen ||
+	document.msExitFullscreen
+);
 
 export function removeFullscreenExitListener(element, callback)
 {

@@ -6,12 +6,12 @@ export default function Time(time)
 
 	if (minutes >= 60)
 	{
-		formattedString = minutes % 60 + ":" + ("0" + parseInt(minutes / 60)).slice(-2) +
+		formattedString = minutes % 60 + ":" + ("0" + parseInt(minutes % 60)).slice(-2) +
 			":" + ("0" + seconds).slice(-2);
 	}
 	else
 	{
-		formattedString = parseInt(minutes / 60) + ":" + ("0" + seconds).slice(-2);
+		formattedString = parseInt(minutes) + ":" + ("0" + seconds).slice(-2);
 	}
 
 	this.time = function()
