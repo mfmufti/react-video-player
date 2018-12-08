@@ -1,6 +1,6 @@
 import React from "react";
 import { connect } from "react-redux";
-import { getCircleOffset, roundToNearest } from "../utils/videoUtils";
+import { getCircleOffset, roundToNearest } from "../utils/video";
 
 class VolumeControl extends React.Component
 {

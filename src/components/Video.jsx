@@ -1,7 +1,7 @@
 import React from "react";
 import { connect } from "react-redux";
 import { pause, play, timeUpdate, durationChange, volumeChange, /*setBufferedIndex,*/ setBuffered } from "../redux/actions";
-import { getBufferedIndex } from "../utils/videoUtils";
+import { getBufferedIndex } from "../utils/video";
 
 class Video extends React.Component
 {
@@ -88,7 +88,7 @@ class Video extends React.Component
 				onPause={pause}
 				onTimeUpdate={e => {timeUpdate(e.currentTarget.currentTime)}}
 				onDurationChange={e => {durationChange(e.currentTarget.duration)}}
-				onVolumeChange={e => {alert("VOLUME CHANGE");volumeChange(e.currentTarget.volume)}}
+				onVolumeChange={e => {volumeChange(e.currentTarget.volume)}}
 				onProgress={this.handleProgress}
 			>
 				{ sources.map((source, i) => <source key={source.src + i} src={source.src} type={source.type} />) }

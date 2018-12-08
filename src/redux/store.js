@@ -32,38 +32,24 @@ const reducer = (state, action) =>
 		case actions.FULLSCREEN_ENTER:
 			new_state.fullscreen = {...new_state.fullscreen};
 			new_state.fullscreen.engaged = true;
-			new_state.fullscreen.attemptingEnter = false;
-			new_state.fullscreen.attemptingExit = false;
+			new_state.fullscreen.proposedState = true;
 			break;
 		case actions.FULLSCREEN_EXIT:
 			new_state.fullscreen = {...new_state.fullscreen};
 			new_state.fullscreen.engaged = false;
-			new_state.fullscreen.attemptingEnter = false;
-			new_state.fullscreen.attemptingExit = false;
+			new_state.fullscreen.proposedState = false;
 			break;
 		case actions.ATTEMPT_FULLSCREEN_ENTER:	
 			new_state.fullscreen = {...new_state.fullscreen};
-			new_state.fullscreen.attemptingExit = false;
-			new_state.fullscreen.attemptingEnter = true;
+			new_state.fullscreen.proposedState = true;
 			break;
 		case actions.ATTEMPT_FULLSCREEN_EXIT:
 			new_state.fullscreen = {...new_state.fullscreen};
-			new_state.fullscreen.attemptingExit = false;
-			new_state.fullscreen.attemptingEnter = true;
+			new_state.fullscreen.proposedState = false;
 			break;
 		case actions.ATTEMPT_FULLSCREEN_TOGGLE:
 			new_state.fullscreen = {...new_state.fullscreen};
-
-			if (state.fullscreen.engaged || state.fullscreen.attemptingEnter)
-			{
-				new_state.fullscreen.attemptingExit = true;
-				new_state.fullscreen.attemptingEnter = false;
-			}
-			else
-			{
-				new_state.fullscreen.attemptingExit = false;
-				new_state.fullscreen.attemptingEnter = true;
-			}
+			new_state.fullscreen.proposedState = !state.fullscreen.proposedState;
 
 			break;
 		case actions.PAUSE:
@@ -101,9 +87,8 @@ const initialState = {
 	},
 	duration: new Time(1),
 	fullscreen: {
-		attemptingEnter: false,
-		attemptingExit: false,
-		engaged: false
+		state: false,
+		proposedState: false
 	},
 	playing: false,
 	bufferedIndex: 0,

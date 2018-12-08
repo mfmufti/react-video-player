@@ -1,6 +1,6 @@
 export default function Time(time)
 {
-	var seconds = Math.round(time) % 60;
+	var seconds = parseInt(time) % 60;
 	var minutes = parseInt(time / 60);
 	var formattedString;
 

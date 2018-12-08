@@ -1,4 +1,5 @@
 import React from "react";
+import MiniPreview from "./MiniPreview";
 import ProgressBar from "./ProgressBar";
 import PlayControl from "./PlayControl";
 import VolumeControl from "./VolumeControl";
@@ -9,6 +10,7 @@ function Controls()
 {
 	return (
 		<div className="video-controls">
+			<MiniPreview />
 			<ProgressBar />
 			
 			<div className="video-controls-left-wrapper">

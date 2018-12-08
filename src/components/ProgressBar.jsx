@@ -1,6 +1,6 @@
 import React from "react";
 import { connect } from "react-redux";
-import { getCircleOffset } from "../utils/videoUtils";
+import { getCircleOffset } from "../utils/video";
 
 class ProgressBar extends React.Component
 {

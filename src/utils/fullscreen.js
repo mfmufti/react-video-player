@@ -98,3 +98,8 @@ export function exitFullScreen(element)
 		document.exitFullscreen();
 	}
 }
+
+export function isFullscreen(element)
+{
+	return element === getFullscreenElement();
+}

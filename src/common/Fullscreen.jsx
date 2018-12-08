@@ -19,59 +19,75 @@ class Fullscreen extends React.Component
 			this.div = div;
 		}
 
-		this.attemptedFullscreenEnter = false;
-		this.attemptedFullscreenExit = false;
+		this.resetAttempts = () =>
+		{
+			this.attemptedFullscreenEnter = false;
+			this.attemptedFullscreenExit = false;
+		}
+
+		this.onFullscreenEnter = () =>
+		{
+			this.resetAttempts();
+			this.realFullscreen = true;
+			this.props.onFullscreenEnter();
+		}
+
+		this.onFullscreenExit = () =>
+		{
+			this.resetAttempts();
+			this.realFullscreen = false;
+			this.props.onFullscreenExit();
+		}
+
+		this.realFullscreen = false;
+		this.resetAttempts();
 	}
 
 	componentDidMount()
 	{
-		addFullscreenEnterListener(this.div, this.props.onFullscreenEnter);
-		addFullscreenExitListener(this.div, this.props.onFullscreenExit);
+		addFullscreenEnterListener(this.div, this.onFullscreenEnter);
+		addFullscreenExitListener(this.div, this.onFullscreenExit);
 	}
 
-	componentDidUpdate({engaged: oldFullscreenEngaged})
+	componentDidUpdate()
 	{
-		var {div} = this;
-		var {attemptFullscreenEnter, attemptFullscreenExit, fullscreenEngaged} = this.props;
-
-		if (attemptFullscreenEnter)
+		var {div, realFullscreen} = this;
+		var {fullscreen} = this.props;
+	
+		if (fullscreen)
 		{
-			if (!this.attemptedFullscreenEnter)
+			if (!(realFullscreen || this.attemptedFullscreenEnter))
 			{
 				requestFullScreen(div);
 				this.attemptedFullscreenEnter = true;
 				this.attemptedFullscreenExit = false;
 			}
 		}
-		else if (attemptFullscreenExit)
+		else
 		{
-			if (!this.attemptedFullscreenExit)
+			if (realFullscreen && !this.attemptedFullscreenExit)
 			{
 				exitFullScreen(div);
 				this.attemptedFullscreenEnter = false;
 				this.attemptedFullscreenExit = true;
-			}
-		}
-		
-		if (fullscreenEngaged !== oldFullscreenEngaged)
-		{
-			this.attemptedFullscreenEnter = false;
-			this.attemptedFullscreenExit = false;
+			}	
 		}
 	}
 
 	componentWillUnmount()
 	{
-		removeFullscreenEnterListener(this.div, this.props.onFullscreenEnter);
-		removeFullscreenExitListener(this.div, this.props.onFullscreenExit);
+		removeFullscreenEnterListener(this.div, this.onFullscreenEnter);
+		removeFullscreenExitListener(this.div, this.onFullscreenExit);
 	}
 	
 	render()
 	{
-		var {...otherProps} = this.props;
+		var {fullscreen, onFullscreenEnter, onFullscreenExit, ...otherProps} = this.props;
 
 		return (
 			<div {...otherProps} ref={this.setDivRef} />
 		)
 	}
 }
+
+export default Fullscreen;
