@@ -1,12 +1,12 @@
 import React from "react";
 import { connect } from "react-redux";
-import { getCircleOffset, roundToNearest } from "../utils/video";
+import { getOffset, roundToNearest } from "../utils/video";
 
 class VolumeControl extends React.Component
 {
 	render()
 	{
-		var circleOffset = roundToNearest(getCircleOffset(this.props.volume, 1, 40), 2);
+		var circleOffset = roundToNearest(getOffset(this.props.volume, 1, 40), 2);
 
 		return (
 			<div className="video-volume-controls-wrapper">

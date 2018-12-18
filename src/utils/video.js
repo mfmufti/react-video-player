@@ -1,4 +1,6 @@
-export function getCircleOffset(current, total, sliderWidth)
+import { getFullscreenElement } from "./fullscreen";
+
+export function getOffset(current, total, sliderWidth)
 {
 	//console.log(current, total, sliderWidth);
 	return current / total * sliderWidth;
@@ -41,4 +43,28 @@ export function getPreviewStylesFromTime(baseurl, seconds, currentWidth, nextWid
 		height: nextHeight,
 		overflow: "hidden"
 	}
+}
+
+export function offsetLeft(element)
+{
+	var offset = 0;
+	var fullscreenElement = getFullscreenElement();
+	
+	while (element)
+	{
+		if (element === fullscreenElement)
+		{
+			break;
+		}
+		
+		offset += element.offsetLeft;
+		element = element.offsetParent;
+	}
+	
+	return offset;
+}
+
+export function getTimeFromMousePosition(xpos, offset, progressBarWidth, duration)
+{
+	return ((xpos - offset) / progressBarWidth * duration) || 0; 
 }

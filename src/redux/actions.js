@@ -52,7 +52,7 @@ export const durationChange = newDuration => ({
 	duration: newDuration
 });
 
-export const setSources = sources => ({
+export const sourcesChange = sources => ({
 	type: actions.SOURCES_CHANGE,
 	sources
 });
@@ -62,7 +62,25 @@ export const setSources = sources => ({
 	payload: {bufferedIndex}
 });*/
 
-export const setBuffered = bufferedAmount => ({
+export const buffered = bufferedAmount => ({
 	type: actions.BUFFERED,
 	bufferedAmount
 });
+
+/*export const progressBarWidthChange = progressBarWidth => ({
+	type: actions.PROGRESSBAR_WIDTH_CHANGE,
+	progressBarWidth
+});*/
+
+export const progressBarHoverStart = () => ({
+	type: actions.PROGRESSBAR_HOVER_START
+});
+
+export const progressBarHoverEnd = () => ({
+	type: actions.PROGRESSBAR_HOVER_END
+});
+
+export const progressBarMousePositionXChange = progressBarMousePositionX => ({
+	type: actions.PROGRESSBAR_MOUSE_POSITION_X_CHANGE,
+	progressBarMousePositionX
+})

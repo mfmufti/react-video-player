@@ -1,6 +1,6 @@
 import React from "react";
 import { connect } from "react-redux";
-import { pause, play, timeUpdate, durationChange, volumeChange, /*setBufferedIndex,*/ setBuffered } from "../redux/actions";
+import { pause, play, timeUpdate, durationChange, volumeChange, /*setBufferedIndex,*/ buffered } from "../redux/actions";
 import { getBufferedIndex } from "../utils/video";
 
 class Video extends React.Component
@@ -108,7 +108,7 @@ Video = connect(
 		timeUpdate: (newTime) => {dispatch(timeUpdate(newTime))},
 		durationChange: (newDuration) => {dispatch(durationChange(newDuration))},
 	//	setBufferedIndex: (bufferedIndex) => {dispatch(setBufferedIndex(bufferedIndex))},
-		setBuffered: (bufferedAmount) => {dispatch(setBuffered(bufferedAmount))}
+		setBuffered: (bufferedAmount) => {dispatch(buffered(bufferedAmount))}
 	})
 )(Video);
 

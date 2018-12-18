@@ -70,6 +70,18 @@ const reducer = (state, action) =>
 		case actions.BUFFERED:
 			new_state.bufferedAmount = action.bufferedAmount;
 			break;
+		case actions.PROGRESSBAR_WIDTH_CHANGE:
+			new_state.progressBarWidth = action.progressBarWidth || 1;
+			break;
+		case actions.PROGRESSBAR_HOVER_START:
+			new_state.hoveringProgressBar = true;
+			break;
+		case actions.PROGRESSBAR_HOVER_END:
+			new_state.hoveringProgressBar = false;
+			new_state.progressBarMousePositionX = NaN;
+			break;
+		case actions.PROGRESSBAR_MOUSE_POSITION_X_CHANGE:
+			new_state.progressBarMousePositionX = action.progressBarMousePositionX;
 	}
 
 	window.state=new_state;
@@ -92,7 +104,10 @@ const initialState = {
 	},
 	playing: false,
 	bufferedIndex: 0,
-	bufferedAmount: 0
+	bufferedAmount: 0,
+	//progressBarWidth: 1, // 
+	hoveringProgressBar: false, 
+	progressBarMousePositionX: NaN
 };
 
 const store = createStore(reducer, initialState);

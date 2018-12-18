@@ -1,0 +1,30 @@
+.video-mini-preview
+{
+	width: 150px;
+	height: 100px;
+	background-color: black;
+	border-radius: 10px;
+	bottom: 55px;
+	position: absolute;
+}
+
+.video-mini-preview-time-display-wrapper
+{
+	position: absolute;
+	bottom: 0px;
+	left: 50%;
+}
+
+.video-mini-preview-time-display
+{
+	background-color: #333333;
+	display: inline-block;
+	height: 12px;
+	padding: 3px;
+	z-index: 1;
+	position: relative;
+	color: #ffffff;
+	font-size: 12px;
+	font-family: Arial;
+	right: 50%;
+}

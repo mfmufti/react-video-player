@@ -1,4 +1,4 @@
-function getFullscreenElement()
+export function getFullscreenElement()
 {
 	return (
 		document.fullscreenElement ||
