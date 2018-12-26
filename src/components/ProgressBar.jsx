@@ -1,7 +1,7 @@
 import React from "react";
 import { connect } from "react-redux";
-import { getOffset } from "../utils/video";
-import { /*progressBarWidthChange,*/ progressBarHoverStart, progressBarHoverEnd, progressBarMousePositionXChange } from "../redux/actions";
+import { getOffset, offsetLeft, getTimeFromMousePosition } from "../utils/video";
+import { proposeTimeUpdate, progressBarWidthChange, progressBarHoverStart, progressBarHoverEnd, progressBarMouseXChange } from "../redux/actions";
 // import { elementStore } from "../utils/elementStore";
 
 class ProgressBar extends React.Component
@@ -25,30 +25,30 @@ class ProgressBar extends React.Component
 		// }
 	}
 
-	// componentDidUpdate()
-	// {
-	// 	var {progressBarWidth: oldProgressBarWidth, setProgressBarWidth} = this.props;
-	// 	var progressBarWidth = this.progressBar.clientWidth;
+	componentDidUpdate()
+	{
+		var {progressBarWidth: oldProgressBarWidth, setProgressBarWidth} = this.props;
+		var progressBarWidth = this.progressBar.clientWidth;
 
-	// 	if (oldProgressBarWidth !== progressBarWidth)
-	// 	{
-	// 		setProgressBarWidth(progressBarWidth);
-	// 	}
-	// }
+		if (oldProgressBarWidth !== progressBarWidth)
+		{
+			setProgressBarWidth(progressBarWidth);
+		}
+	}
 
 	// componentDidMount()
 	// {
 	// 	this.circleRadius = this.circle.clientWidth / 2;
 	// }
 
-	componentDidMount()
-	{
-		this.props.setProgressBar(this.progressBar);
-	}
+	// componentDidMount()
+	// {
+	// 	this.props.setProgressBar(this.progressBar);
+	// }
 
 	render()
 	{
-		var {time, duration, bufferedAmount, progressBarWidth, startProgressBarHover, endProgressBarHover} = this.props;
+		var {time, duration, bufferedAmount, progressBarWidth, progressBarMouseX, proposeTimeUpdate, startProgressBarHover, endProgressBarHover, changeProgressBarMouseX} = this.props;
 		var circleOffset = getOffset(time, duration, progressBarWidth);
 		var bufferedWidth = getOffset(bufferedAmount, duration, progressBarWidth);
 
@@ -60,9 +60,10 @@ class ProgressBar extends React.Component
 			<div className="video-progress-bar-wrapper">
 				<div
 					className="video-progress-bar-group"
-					onMouseEnter={event => {startProgressBarHover(); changeProgressBarMousePositionX(event.clientX)}}
-					onMouseMove={event => {changeProgressBarMousePositionX(event.clientX)}}
+					onMouseEnter={startProgressBarHover}
+					onMouseMove={event => {changeProgressBarMouseX(event.clientX, offsetLeft(this.progressBar))}}
 					onMouseLeave={endProgressBarHover}
+					onMouseUp={() => {proposeTimeUpdate(getTimeFromMousePosition(progressBarMouseX, progressBarWidth, duration)); console.log(progressBarMouseX)}}
 				>
 					<div className="video-progress-bar-padding">
 						<div className="video-progress-bar" ref={this.setProgressBarRef}>
@@ -90,17 +91,19 @@ class ProgressBar extends React.Component
 
 ProgressBar = connect(
 	state => ({
-		time: state.time.real.time(),
-		duration: state.duration.time(),
+		time: state.time.real.time,
+		duration: state.duration.time,
 		bufferedAmount: state.bufferedAmount,
-		fullscreen: state.fullscreen.engaged
-		//progressBarWidth: state.progressBarWidth
+		fullscreen: state.fullscreen.engaged,
+		progressBarWidth: state.progressBar.width,
+		progressBarMouseX: state.progressBar.mouseX
 	}),
 	dispatch => ({
+		proposeTimeUpdate: newTime => {dispatch(proposeTimeUpdate(newTime))},
 		setProgressBarWidth: progressBarWidth => {dispatch(progressBarWidthChange(progressBarWidth))},
 		startProgressBarHover: () => {dispatch(progressBarHoverStart())},
 		endProgressBarHover: () => {dispatch(progressBarHoverEnd())},
-		changeProgressBarMousePositionX: progressBarMousePositionX => {dispatch(progressBarMousePositionXChange(progressBarMousePositionX))}
+		changeProgressBarMouseX: (mouseX, progressBarOffsetLeft) => {dispatch(progressBarMouseXChange(mouseX, progressBarOffsetLeft))}
 	})
 )(ProgressBar);
 

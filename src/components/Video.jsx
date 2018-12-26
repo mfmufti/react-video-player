@@ -18,7 +18,7 @@ class Video extends React.Component
 		{
 			var {time, setBuffered} = this.props;
 
-			setBuffered(getBufferedIndex(event.currentTarget.buffered, time.real.time()));
+			setBuffered(getBufferedIndex(event.currentTarget.buffered, time.real.time));
 		}
 
 		this.handleTimeUpdate = event =>
@@ -62,7 +62,7 @@ class Video extends React.Component
 			video.load();
 		}
 
-		if (time.real.time() !== oldTime())
+		if (time.real.time !== oldTime)
 		{
 			this.setProposedTime = false;
 		}

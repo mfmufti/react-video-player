@@ -13,10 +13,10 @@ const actions_array = [
 	"DURATION_CHANGE",
 	"SOURCES_CHANGE",
 	"BUFFERED",
-	//"PROGRESSBAR_WIDTH_CHANGE",
+	"PROGRESSBAR_WIDTH_CHANGE",
 	"PROGRESSBAR_HOVER_START",
 	"PROGRESSBAR_HOVER_END",
-	"PROGRESSBAR_MOUSE_POSITION_X_CHANGE"
+	"PROGRESSBAR_MOUSE_X_CHANGE"
 ];
 
 const actions = actions_array.reduce((accumulator, action, index) =>

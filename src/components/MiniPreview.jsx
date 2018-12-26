@@ -1,5 +1,6 @@
 import React from 'react';
-import { getOffset, getPreviewStylesFromTime, offsetLeft,  getTimeFromMousePosition} from "../utils/video";
+import { getOffset, getPreviewStylesFromTime, getTimeFromMousePosition } from "../utils/video";
+import getTimeObject from "../utils/time";
 import { connect } from "react-redux";
 
 class MiniPreview extends React.Component
@@ -15,7 +16,7 @@ class MiniPreview extends React.Component
 
 	render()
 	{
-		var {/*time, */duration, hoveringProgressBar, /*progressBarWidth, */progressBarMousePositionX} = this.props;
+		var {/*time, */duration, hoveringProgressBar, progressBarWidth, progressBarMouseX} = this.props;
 
 		// console.log("-----START-----");
 		// //console.log(time.time());
@@ -23,17 +24,17 @@ class MiniPreview extends React.Component
 		// //console.log(progressBarWidth);
 		// console.log("-----END-----");
 
-		if (hoveringProgressBar)
+		if (hoveringProgressBar && progressBarMouseX)
 		{
-			var time = getTimeFromMousePosition(progressBarMousePositionX, progressBarOffsetLeft, progressBarWidth, duration);
+			var time = getTimeObject(getTimeFromMousePosition(progressBarMouseX, progressBarWidth, duration));
 
 			return (
 				<div
 					className="video-mini-preview"
-					style={{left: 10 + getOffset(time, duration, progressBarWidth) - 75}}
+					style={{left: 10 + Math.min(Math.max(0, progressBarMouseX - 75), progressBarWidth - 150) /*10 + getOffset(time, duration, progressBarWidth) - 75*/}}
 				>
 					<div className="video-mini-preview-time-display-wrapper">
-						<div className="video-mini-preview-time-display">{time.formattedTime()}</div>
+						<div className="video-mini-preview-time-display">{time.formattedTime}</div>
 					</div>
 				</div>
 			);
@@ -47,10 +48,10 @@ class MiniPreview extends React.Component
 
 MiniPreview = connect(
 	state => ({
-		duration: state.duration.time(),
-		hoveringProgressBar: state.hoveringProgressBar,
-		//progressBarWidth: state.progressBarWidth,
-		progressBarMousePositionX: state.progressBarMousePositionX
+		duration: state.duration.time,
+		hoveringProgressBar: state.progressBar.hovering,
+		progressBarWidth: state.progressBar.width,
+		progressBarMouseX: state.progressBar.mouseX
 	})
 )(MiniPreview);
 

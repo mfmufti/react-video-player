@@ -17,6 +17,11 @@ class App extends React.Component
 			{src: video1, type: "video/mp4"},
 			{src: video2, type: "video/ogg"}
 		];
+
+		// this.source = {
+		// 	"name": "mov_bbb",
+		// 	"src": 
+		// }
 	}
 
 	render()

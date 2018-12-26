@@ -67,10 +67,10 @@ export const buffered = bufferedAmount => ({
 	bufferedAmount
 });
 
-/*export const progressBarWidthChange = progressBarWidth => ({
+export const progressBarWidthChange = progressBarWidth => ({
 	type: actions.PROGRESSBAR_WIDTH_CHANGE,
 	progressBarWidth
-});*/
+});
 
 export const progressBarHoverStart = () => ({
 	type: actions.PROGRESSBAR_HOVER_START
@@ -80,7 +80,7 @@ export const progressBarHoverEnd = () => ({
 	type: actions.PROGRESSBAR_HOVER_END
 });
 
-export const progressBarMousePositionXChange = progressBarMousePositionX => ({
-	type: actions.PROGRESSBAR_MOUSE_POSITION_X_CHANGE,
-	progressBarMousePositionX
+export const progressBarMouseXChange = (mouseX, progressBarOffsetLeft) => ({
+	type: actions.PROGRESSBAR_MOUSE_X_CHANGE,
+	mouseX, progressBarOffsetLeft
 })

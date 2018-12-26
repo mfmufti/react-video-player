@@ -64,7 +64,7 @@ export function offsetLeft(element)
 	return offset;
 }
 
-export function getTimeFromMousePosition(xpos, offset, progressBarWidth, duration)
+export function getTimeFromMousePosition(progressBarMouseX, progressBarWidth, duration)
 {
-	return ((xpos - offset) / progressBarWidth * duration) || 0; 
+	return ((progressBarMouseX) / progressBarWidth * duration) || 0; 
 }
