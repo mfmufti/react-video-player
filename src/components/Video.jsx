@@ -1,7 +1,7 @@
 import React from "react";
 import { connect } from "react-redux";
-import { pause, play, timeUpdate, durationChange, volumeChange, /*setBufferedIndex,*/ buffered } from "../redux/actions";
-import { getBufferedIndex } from "../utils/video";
+import { pause, play, timeUpdate, durationChange, volumeChange, buffered } from "../redux/actions";
+import { getBufferedIndex } from "../utils/elements";
 
 class Video extends React.Component
 {
@@ -41,19 +41,15 @@ class Video extends React.Component
 		var {playing, sources, time} = this.props;
 		var {video} = this;
 
-		//console.log(prev_playing, playing);
-
 		if (playing !== prev_playing)
 		{
 			if (playing)
 			{
 				video.play();
-				//console.log("Video has begun playing.");
 			}
 			else
 			{
 				video.pause();
-				//console.log("Video has stopped playing.");
 			}
 		}
 
@@ -76,9 +72,7 @@ class Video extends React.Component
 
 	render()
 	{
-		var {play, pause, durationChange, sources, timeUpdate, changeVolume, changeAspectRatio} = this.props;
-
-		//console.log(sources);
+		var {play, pause, durationChange, sources, timeUpdate, changeVolume} = this.props;
 
 		return (
 			<video
@@ -108,7 +102,6 @@ Video = connect(
 		timeUpdate: (newTime) => {dispatch(timeUpdate(newTime))},
 		durationChange: (newDuration) => {dispatch(durationChange(newDuration))},
 		changeVolume: (newVolume) => {dispatch(volumeChange(newVolume))},
-	//	setBufferedIndex: (bufferedIndex) => {dispatch(setBufferedIndex(bufferedIndex))},
 		setBuffered: (bufferedAmount) => {dispatch(buffered(bufferedAmount))},
 		changeAspectRatio: (width, height) => {dispatch(aspectRatioChange(width, height))}
 	})

@@ -23,11 +23,6 @@ class App extends React.Component
 			],
 			previewsBaseName: video1.replace(/\/.*$/, "/") + video1.replace(/.*\/(.*)\..*$/, "$1")
 		};
-
-		// this.source = {
-		// 	"name": "mov_bbb",
-		// 	"src": 
-		// }
 	}
 
 	render()

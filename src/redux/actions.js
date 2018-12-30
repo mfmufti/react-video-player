@@ -62,11 +62,6 @@ export const sourcesChange = sources => ({
 	sources
 });
 
-/*export const setBufferedIndex = bufferedIndex => ({
-	type: actions.BUFFERED_INDEX_CHANGE,
-	payload: {bufferedIndex}
-});*/
-
 export const buffered = bufferedAmount => ({
 	type: actions.BUFFERED,
 	bufferedAmount

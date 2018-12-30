@@ -7,14 +7,6 @@ const reducer = (state, action) =>
 	var new_state = {...state};
 
 	console.log(action.type + " has been dispatched.");
-	//console.log(action.payload, "is the payload.")
-
-	//window.payload = action.payload;
-
-	// if (action.type === actions.DURATION_CHANGE)
-	// {
-	// 	alert("Duration changed: " + action.payload.duration.time())
-	// }
 
 	switch (action.type)
 	{
@@ -29,7 +21,6 @@ const reducer = (state, action) =>
 			break;
 		case actions.VOLUME_UPDATE:
 			new_state.volume = action.volume;
-			//console.log("VOLUME:", action.volume);
 			break;
 		case actions.PREVIEW_DIMENSIONS_CHANGE:
 			new_state.previewDimensions = {
@@ -125,9 +116,6 @@ const initialState = {
 		mouseX: NaN,
 		width: 1
 	}
-	// //progressBarWidth: 1, // 
-	// hoveringProgressBar: false, 
-	// progressBarMousePositionX: NaN
 };
 
 const store = createStore(reducer, initialState);

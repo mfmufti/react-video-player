@@ -26,7 +26,7 @@ class VideoPlayer extends React.Component
 				onFullscreenEnter={fullscreenEnter}
 				onFullscreenExit={fullscreenExit}
 			>
-				<Video ref={(ref) => {console.log(ref)}} />
+				<Video />
 				<Controls />
 			</Fullscreen>
 		);

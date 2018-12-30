@@ -8,21 +8,12 @@ import FullscreenControl from "./FullscreenControl";
 
 class Controls extends React.Component
 {
-	/*constructor(props)
-	{
-		super(props);
-
-		this.state = {
-			progressBar: null
-		}
-	}*/
-
 	render()
 	{
 		return (
 			<div className="video-controls">
-				<MiniPreview /*progressBar={this.state.progressBar}*/ />
-				<ProgressBar /*setProgressBar={(progressBar) => {this.setState({progressBar})}}*/ />
+				<MiniPreview />
+				<ProgressBar />
 
 				<div className="video-controls-left-wrapper">
 					<PlayControl />

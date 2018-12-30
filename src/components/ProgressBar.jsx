@@ -1,8 +1,8 @@
 import React from "react";
 import { connect } from "react-redux";
-import { getOffset, offsetLeft, getTimeFromMousePosition } from "../utils/video";
-import { proposeTimeUpdate, progressBarWidthChange, progressBarHoverStart, progressBarHoverEnd, progressBarMouseXChange } from "../redux/actions";
-// import { elementStore } from "../utils/elementStore";
+import { getOffset, getTimeFromMousePosition } from "../utils/math";
+import { offsetLeft } from "../utils/elements";
+import { proposeTimeUpdate, progressBarWidthChange, progressBarHoverStart, progressBarHoverEnd, progressBarMouseXChange} from "../redux/actions";
 
 class ProgressBar extends React.Component
 {
@@ -14,21 +14,11 @@ class ProgressBar extends React.Component
 		{
 			this.progressBar = progressBar;
 		}
-
-		// this.state = {
-		// 	progressBarWidth: 0
-		// }
-
-		// this.setCircleRef = circle =>
-		// {
-		// 	this.circle = circle;
-		// }
 	}
 
 	componentDidMount()
 	{
 		this.props.setProgressBarWidth(this.progressBar.clientWidth);
-		console.log(this.progressBar.clientWidth);
 	}
 
 	componentDidUpdate()
@@ -42,25 +32,11 @@ class ProgressBar extends React.Component
 		}
 	}
 
-	// componentDidMount()
-	// {
-	// 	this.circleRadius = this.circle.clientWidth / 2;
-	// }
-
-	// componentDidMount()
-	// {
-	// 	this.props.setProgressBar(this.progressBar);
-	// }
-
 	render()
 	{
 		var {time, duration, bufferedAmount, progressBarWidth, progressBarMouseX, proposeTimeUpdate, startProgressBarHover, endProgressBarHover, changeProgressBarMouseX} = this.props;
 		var circleOffset = getOffset(time, duration, progressBarWidth);
 		var bufferedWidth = getOffset(bufferedAmount, duration, progressBarWidth);
-
-		//console.log("CIRCLE OFFSET", circleOffset);
-
-		//console.log(circleOffset, bufferedWidth);
 
 		return (
 			<div
@@ -68,7 +44,7 @@ class ProgressBar extends React.Component
 				onMouseEnter={startProgressBarHover}
 				onMouseMove={event => {changeProgressBarMouseX(event.clientX, offsetLeft(this.progressBar))}}
 				onMouseLeave={endProgressBarHover}
-				onMouseUp={() => {proposeTimeUpdate(getTimeFromMousePosition(progressBarMouseX, progressBarWidth, duration)); console.log(progressBarMouseX)}}
+				onMouseUp={() => {proposeTimeUpdate(getTimeFromMousePosition(progressBarMouseX, progressBarWidth, duration))}}
 			>
 				<div className="video-progress-bar-padding">
 					<div className="video-progress-bar" ref={this.setProgressBarRef}>
