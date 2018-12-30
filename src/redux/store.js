@@ -26,8 +26,17 @@ const reducer = (state, action) =>
 		case actions.PROPOSE_TIME_UPDATE:
 			new_state.time = {...new_state.time};
 			new_state.time.proposed = action.proposedTime;
+			break;
 		case actions.VOLUME_UPDATE:
 			new_state.volume = action.volume;
+			//console.log("VOLUME:", action.volume);
+			break;
+		case actions.PREVIEW_DIMENSIONS_CHANGE:
+			new_state.previewDimensions = {
+				width: action.width,
+				height: action.height
+			}
+			
 			break;
 		case actions.FULLSCREEN_ENTER:
 			new_state.fullscreen = {...new_state.fullscreen};
@@ -97,6 +106,7 @@ const reducer = (state, action) =>
 
 const initialState = {
 	sources: [],
+	previewDimensions: {},
 	volume: 1,
 	time: {
 		proposed: NaN,

@@ -8,6 +8,12 @@ class VolumeControl extends React.Component
 	{
 		var circleOffset = roundToNearest(getOffset(this.props.volume, 1, 40), 2);
 
+		console.log("--------------");
+		console.log("THING:", circleOffset);
+		console.log(this.props.volume);
+		console.log(getOffset(this.props.volume, 1, 40));
+		console.log("--------------");
+
 		return (
 			<div className="video-volume-controls-wrapper">
 				<div className="video-control material-icons">

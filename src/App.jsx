@@ -7,16 +7,22 @@ import video1 from "./videos/mov_bbb.mp4";
 import video2 from "./videos/mov_bbb.ogg";
 import "./styles/main.scss";
 
+var context = require.context("./videos/", false, /\.jpg$/);
+context.keys().forEach(context);
+
 class App extends React.Component
 {
 	constructor()
 	{
 		super();
 		
-		this.sources = [
-			{src: video1, type: "video/mp4"},
-			{src: video2, type: "video/ogg"}
-		];
+		this.sources = {
+			sources: [
+				{src: video1, type: "video/mp4"},
+				{src: video2, type: "video/ogg"}
+			],
+			previewsBaseName: video1.replace(/\/.*$/, "/") + video1.replace(/.*\/(.*)\..*$/, "$1")
+		};
 
 		// this.source = {
 		// 	"name": "mov_bbb",

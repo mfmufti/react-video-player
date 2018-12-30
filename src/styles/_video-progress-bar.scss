@@ -1,20 +1,21 @@
 .video-progress-bar-wrapper
 {
 	position: relative;
-	top: 5px;
+	padding: 5px;
+	height: 20px;
+	cursor: pointer;
 }
 
 .video-progress-bar-padding
 {
-	cursor: pointer;
+	padding: 0px 5px;
+	height: 10px;
 }
 
 .video-progress-bar-wrapper,
 .video-progress-bar-padding
 {
-	height: 10px;
 	width: 100%;
-	padding: 0px 5px;
 	box-sizing: border-box;
 }
 

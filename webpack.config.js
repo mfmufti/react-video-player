@@ -35,7 +35,7 @@ module.exports = {
 				]
 			},
 			{
-				test: /\.(mp4|ogg|ttf)$/,
+				test: /\.(mp4|ogg|ttf|jpg)$/,
 				loader: "url-loader",
 				options:
 				{

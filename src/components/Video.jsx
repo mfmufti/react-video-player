@@ -76,7 +76,7 @@ class Video extends React.Component
 
 	render()
 	{
-		var {play, pause, durationChange, sources, timeUpdate} = this.props;
+		var {play, pause, durationChange, sources, timeUpdate, changeVolume, changeAspectRatio} = this.props;
 
 		//console.log(sources);
 
@@ -88,7 +88,7 @@ class Video extends React.Component
 				onPause={pause}
 				onTimeUpdate={e => {timeUpdate(e.currentTarget.currentTime)}}
 				onDurationChange={e => {durationChange(e.currentTarget.duration)}}
-				onVolumeChange={e => {volumeChange(e.currentTarget.volume)}}
+				onVolumeChange={e => {changeVolume(e.currentTarget.volume)}}
 				onProgress={this.handleProgress}
 			>
 				{ sources.map((source, i) => <source key={source.src + i} src={source.src} type={source.type} />) }
@@ -99,7 +99,7 @@ class Video extends React.Component
 
 Video = connect(
 	(state) => {
-		var {sources, playing, time, bufferedIndex} = state;
+		var {sources: {sources}, playing, time, bufferedIndex} = state;
 		return {sources, playing, time, bufferedIndex};
 	},
 	(dispatch) => ({
@@ -107,8 +107,10 @@ Video = connect(
 		pause: () => {dispatch(pause())},
 		timeUpdate: (newTime) => {dispatch(timeUpdate(newTime))},
 		durationChange: (newDuration) => {dispatch(durationChange(newDuration))},
+		changeVolume: (newVolume) => {dispatch(volumeChange(newVolume))},
 	//	setBufferedIndex: (bufferedIndex) => {dispatch(setBufferedIndex(bufferedIndex))},
-		setBuffered: (bufferedAmount) => {dispatch(buffered(bufferedAmount))}
+		setBuffered: (bufferedAmount) => {dispatch(buffered(bufferedAmount))},
+		changeAspectRatio: (width, height) => {dispatch(aspectRatioChange(width, height))}
 	})
 )(Video);
 

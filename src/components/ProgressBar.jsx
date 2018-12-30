@@ -25,6 +25,12 @@ class ProgressBar extends React.Component
 		// }
 	}
 
+	componentDidMount()
+	{
+		this.props.setProgressBarWidth(this.progressBar.clientWidth);
+		console.log(this.progressBar.clientWidth);
+	}
+
 	componentDidUpdate()
 	{
 		var {progressBarWidth: oldProgressBarWidth, setProgressBarWidth} = this.props;
@@ -57,33 +63,31 @@ class ProgressBar extends React.Component
 		//console.log(circleOffset, bufferedWidth);
 
 		return (
-			<div className="video-progress-bar-wrapper">
-				<div
-					className="video-progress-bar-group"
-					onMouseEnter={startProgressBarHover}
-					onMouseMove={event => {changeProgressBarMouseX(event.clientX, offsetLeft(this.progressBar))}}
-					onMouseLeave={endProgressBarHover}
-					onMouseUp={() => {proposeTimeUpdate(getTimeFromMousePosition(progressBarMouseX, progressBarWidth, duration)); console.log(progressBarMouseX)}}
-				>
-					<div className="video-progress-bar-padding">
-						<div className="video-progress-bar" ref={this.setProgressBarRef}>
-							<div
-								className="video-progress-bar-circle-follow"
-								style={{width: circleOffset + 5}}
-							/>
-							<div
-								className="video-progress-bar-buffer"
-								style={{width: bufferedWidth}}
-							/>
-						</div>
+			<div
+				className="video-progress-bar-wrapper"
+				onMouseEnter={startProgressBarHover}
+				onMouseMove={event => {changeProgressBarMouseX(event.clientX, offsetLeft(this.progressBar))}}
+				onMouseLeave={endProgressBarHover}
+				onMouseUp={() => {proposeTimeUpdate(getTimeFromMousePosition(progressBarMouseX, progressBarWidth, duration)); console.log(progressBarMouseX)}}
+			>
+				<div className="video-progress-bar-padding">
+					<div className="video-progress-bar" ref={this.setProgressBarRef}>
+						<div
+							className="video-progress-bar-circle-follow"
+							style={{width: circleOffset + 5}}
+						/>
+						<div
+							className="video-progress-bar-buffer"
+							style={{width: bufferedWidth}}
+						/>
 					</div>
-					
-					<div
-						className="video-progress-bar-circle"
-						ref={this.setCircleRef}
-						style={{left: circleOffset}}
-					/>
 				</div>
+				
+				<div
+					className="video-progress-bar-circle"
+					ref={this.setCircleRef}
+					style={{left: circleOffset}}
+				/>
 			</div>
 		);
 	}

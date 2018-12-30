@@ -15,6 +15,11 @@ export const volumeChange = newVolume => ({
 	volume: newVolume
 });
 
+export const previewDimensionsChange = (width, height) => ({
+	type: actions.PREVIEW_DIMENSION_CHANGE,
+	width, height 
+})
+
 export const fullscreenEnter = () => ({
 	type: actions.FULLSCREEN_ENTER
 });
