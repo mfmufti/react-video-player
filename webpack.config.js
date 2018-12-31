@@ -77,6 +77,7 @@ module.exports = {
 	devServer:
 	{
 		port: 80,
-		host: "videoplayer.com"
+		host: "0.0.0.0",
+		disableHostCheck: true
 	}
 }

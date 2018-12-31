@@ -15,7 +15,7 @@ class MiniPreview extends React.Component
 		{
 			generatePreviewSettings({
 				gridSize: [5, 5],
-				nextWidth: 150,
+				width: 150,
 				duration,
 				baseUrl
 			}, (previewSettings) =>

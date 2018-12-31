@@ -61,7 +61,6 @@ class ProgressBar extends React.Component
 				
 				<div
 					className="video-progress-bar-circle"
-					ref={this.setCircleRef}
 					style={{left: circleOffset}}
 				/>
 			</div>

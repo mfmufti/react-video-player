@@ -1,3 +1,14 @@
+export function getImageDimensions(imageUrl, callback)
+{
+	var image = new Image();
+	image.src = imageUrl;
+
+	image.onload = function()
+	{
+		callback(this.width, this.height);
+	}
+}
+
 export function generatePreviewSettings(values, callback)
 {
 	var previewSettings = {...values};
@@ -8,48 +19,77 @@ export function generatePreviewSettings(values, callback)
 		Math.ceil(parseInt(values.duration + 1) % (gridSize[0] * gridSize[1]) / gridSize[0])
 	];
 
-	var image = new Image();
-	image.src = values.baseUrl + "0.jpg";
-
-	image.onload = function()
+	if (!(values.width && values.height))
 	{
-		var {width, height} = this;
-		var {nextWidth, nextHeight, duration} = values;
-		var previewWidth, previewHeight;
+		getImageDimensions(
+			values.baseUrl + "0.jpg",
 
-		previewWidth = width / gridSize[0];
-
-		if (duration < gridSize[0] * gridSize[1])
-		{
-			previewHeight = height / previewSettings.lastGridSize[1];
-		}
-		else
-		{
-			previewHeight = height / gridSize[1];
-		}
-
-		previewSettings.previewWidth = previewWidth;
-		previewSettings.previewHeight = previewHeight;
-
-		if (nextHeight)
-		{
-			if (!nextWidth)
+			function(imageWidth, imageHeight)
 			{
-				previewSettings.nextWidth = nextHeight * previewWidth / previewHeight;
-			}
-		}
-		else if (nextWidth)
-		{
-			previewSettings.nextHeight = previewHeight * nextWidth / previewWidth;
-		}
+				var previewWidth, previewHeight;
+				var {width, height} = values;
 
+				previewWidth = imageWidth / gridSize[0];
+
+				if (values.duration < gridSize[0] * gridSize[1])
+				{
+					previewHeight = imageHeight / previewSettings.lastGridSize[1];
+				}
+				else
+				{
+					previewHeight = imageHeight / gridSize[1];
+				}
+
+				if (width)
+				{
+					previewSettings.height = previewHeight * width / previewWidth;
+				}
+				else if (height)
+				{
+					previewSettings.width = height * previewWidth / previewHeight;
+				}
+				else
+				{
+					previewSettings.width = previewWidth;
+					previewSettings.height = previewHeight;
+				}
+
+				callback(previewSettings);
+			}
+		);
+	}
+	else
+	{
 		callback(previewSettings);
 	}
+
+	// var image = new Image();
+	// image.src = values.baseUrl + "0.jpg";
+
+	// image.onload = function()
+	// {
+	// 	var {width, height} = this;
+		
+
+	// 	if (nextHeight)
+	// 	{
+	// 		if (!nextWidth)
+	// 		{
+	// 			previewSettings.nextWidth = nextHeight * previewWidth / previewHeight;
+	// 		}
+	// 	}
+	// 	else if (nextWidth)
+	// 	{
+	// 		previewSettings.nextHeight = previewHeight * nextWidth / previewWidth;
+	// 	}
+
+	// 	callback(previewSettings);
+	// }
 }
 
 export function getPreviewStylesFromTime(time, previewSettings)
 {
-	var {gridSize, previewWidth, previewHeight, nextWidth, nextHeight, duration, baseUrl} = previewSettings;
+	var {gridSize, width, height, duration, baseUrl} = previewSettings;
 
 	if (time >= parseInt(duration) - gridSize[0] * gridSize[1] + 1)
 	{
@@ -61,10 +101,10 @@ export function getPreviewStylesFromTime(time, previewSettings)
 
 	return {
 		backgroundImage: `url(${baseUrl}${parseInt(time / gridSlots)}.jpg)`,
-		backgroundPosition: `-${previewWidth * (gridSlotsMod % gridSize[0])}px -${previewHeight * parseInt(gridSlotsMod / gridSize[0])}px`,
-		backgroundSize: `${gridSize[0] * nextWidth}px ${gridSize[1] * nextHeight}px`,
-		width: nextWidth,
-		height: nextHeight,
+		backgroundPosition: `-${width * (gridSlotsMod % gridSize[0])}px -${height * parseInt(gridSlotsMod / gridSize[0])}px`,
+		backgroundSize: `${gridSize[0] * width}px ${gridSize[1] * height}px`,
+		width: width,
+		height: height,
 		overflow: "hidden"
 	}
 }
